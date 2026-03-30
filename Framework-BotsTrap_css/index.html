@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Roupa </title>
+
+    <!-- framework - botstrap - css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <link rel="icon" href="assets/icon-512-512.png"/>
+    <meta name="theme-color" content="#000">
+    
+<style>
+
+.container-logo
+{
+    transition: transform 0.6s; /* cria uma animação suave quando o card muda */
+}
+.container-logo:hover
+{
+    transform: scale(1.09); /* aumenta levemente o tamanho do card ao passar o mouse */
+}
+
+.logo img
+{
+    border-radius: 15px;
+    border-color: aqua;
+    cursor: pointer;
+}
+
+.logo
+{
+    position: fixed; /* fixa o header no topo da tela */
+    top: 0;          /* posição no topo */
+    left: 0;         /* alinhado à esquerda */
+    width: 100%;     /* ocupa toda a largura da tela */
+    z-index: 1000;   /* garante que fique acima do resto do conteúdo */
+    background-color: #000; /* mantém fundo preto */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* sombra para destaque */
+    
+}
+
+.container /* container pai -  */
+{
+    margin-top: 120px; /* afasta 120px do topo, você pode ajustar */
+}
+
+.card
+{
+    transition: transform 0.6s; /* cria uma animação suave quando o card muda */
+    border-width: 3px; /* define a largura da borda do card */
+}
+
+.card:hover 
+{
+    transform: scale(1.03); /* aumenta levemente o tamanho do card ao passar o mouse */
+    border-color: rgb(158, 34, 34); /* muda a cor da borda */
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.5); /* adiciona sombra para dar efeito de profundidade */
+}
+.card img
+{
+    width: 100%; /* faz a imagem ocupar 100% da largura do card */
+    height: 300px; /* define uma altura fixa para todas as imagens */
+    object-fit: contain; /* mantém a proporção da imagem e corta o excesso para não deformar */
+    cursor: pointer; /* muda o cursor para mãozinha quando passa o mouse */
+}
+
+/* css adicional do carrocel */
+/* Seleciona todos os elementos com classe "card" que estão dentro de ".carousel" */
+.carousel .card
+{
+    height: 100%; /* Faz o card ocupar 100% da ALTURA do elemento pai (não é largura). / Isso ajuda a deixar todos os cards com a mesma altura dentro do carrossel */
+}
+
+/* Seleciona o conteúdo interno do card (card-body) dentro do carrossel */
+.carousel .card-body
+{
+    display: flex; /* Ativa o Flexbox → permite organizar melhor os elementos internos */
+
+    flex-direction: column; /* Define que os elementos dentro do card-body serão organizados de cima para baixo (em coluna) */
+
+    justify-content: space-between;
+    /* Distribui os elementos verticalmente: 
+        - primeiro item vai para o topo
+        - último item vai para o final
+        - o espaço entre eles é distribuído automaticamente
+
+        Exemplo:
+        título ↑
+        conteúdo (espaço no meio)
+        botão ↓ (fica sempre embaixo do card)
+    */
+}
+</style>
+</head>
+
+<body class="bg-dark"> <!-- no botstrap ( bg = backgroud ) -->
+
+<header class="logo bg-black border-bottom border-secondary py-3"> <!-- header = parte do topo do site / logo = classe personalizada (pode ser usada no CSS) / bg-black = define o fundo preto / border-bottom = adiciona uma borda na parte de baixo / border-secondary = define a cor da borda (cinza do Bootstrap) / py-3 (padding) = padding vertical (espaçamento interno em cima e embaixo) -->
+    <a href="#inicio"> <!-- tag de link / ao clicar na logo, leva para a seção com id "inicio" da página -->
+        <div class="container-logo d-flex justify-content-center"> <!-- container-logo = classe personalizada / d-flex = ativa o flexbox / justify-content-center = centraliza o conteúdo horizontalmente -->
+            <img src="assets/logo_loja_01.svg" alt="Logo da Loja" width="120" height="110px"> <!-- img = imagem da logo / src = caminho da imagem / alt = descrição da imagem (importante para acessibilidade) / width = largura da imagem / height = altura da imagem -->
+        </div>
+    </a>
+</header>
+
+<div id="inicio"></div>
+
+<div class="container py-5"> <!-- container no botstrap e igual ao nome ( caixa ) para a div / ( py = padding )-->
+<h1 class="text-center mb-4 text-light">Produtos da Loja</h1> <!-- mb = margin-bottom-->
+<div class="row"> <!-- row = borda da caixa - a linha da caixa / ai ele se aplica as todas as divs dentro aqui essa, class com estilização-->
+        <!-- card - 1 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/calça_jeans.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Calça Jeans</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 120,00</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 2 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/bone-venda.webp" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Boné Blessed</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 44,00</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 3 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/conjunto_fitnes.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Conjunto Fitnes</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 159,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 4 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/short_jeans.webp" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Short Jeans</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 64,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 5 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/vestido_rose.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Vestido Rose</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 220,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 6 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/short_e_cropet.webp" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Conjunto Cropet e Short</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 308,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 7 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/camisa_social.webp" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Camisa Social</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 89,90</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 8 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/tenis_esportivo.jpg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Tênis Esportivo</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 249,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 9 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/moletom_casual.jpg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Moletom Casual</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 179,90</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 10 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/saia_jeans.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Saia Jeans</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 74,99</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 11 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/blusa_manga_longa.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Blusa Manga Longa</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 59,90</h5>
+                    </div>
+            </div>
+        </div>
+
+        <!-- card - 12 -->
+        <div class="col-md-4 mb-3"> <!-- no botstrap ( col = coluna ) - md = telas medias e pequenas "responsividade"   /   mb = margin-bottom-->
+            <div class="card">
+                <img src="assets/jaqueta_couro.svg" class="card-img-top" alt="imagem_de_fundo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-primary">Jaqueta de Couro</h5>
+                        <h5 class="alert alert-info py-1 text-danger" role="alert">R$ 399,99</h5>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- carrocel de ofertas -->
+
+<div class="container pb-5"> <!-- container = cria uma área centralizada com largura padrão do Bootstrapp / b-5 = padding-bottom (espaçamento interno inferior maior) -->
+<h1 class="text-light mb-4 text-center"> Ofertas da Semana </h1> <!-- text-light = texto claro (geralmente branco) / mb-4 = margin-bottom (espaçamento abaixo do título) / text-center = centraliza o texto -->
+    <div id="carouselProdutos" class="carousel slide"> <!-- id = identificador do carrossel (usado no JS ou controles) / carousel = ativa o componente de carrossel do Bootstrap / slide = adiciona animação de transição -->
+            <div class="carousel-inner"> <!-- carousel-inner = área que contém todos os slides -->
+                <!-- Slide 1 (primeiro que aparece) -->
+                <div class="carousel-item active"> <!-- carousel-item = um slide do carrossel / active = define o slide inicial (sempre começa por ele) -->
+                    <div class="row g-3"> <!-- row = cria uma linha no sistema de grid do Bootstrap / (organiza os elementos em formato de linha) / g-3 = gap (espaçamento entre os elementos da grid) => quanto maior o número, maior o espaço entre os cards -->
+
+                        <!-- Os cards ( produtos - primeiro slide ) vão ficar aqui dentro -->
+
+                            <!-- card - 1 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/blusa_preta.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Sueter Preto Masculino</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 213,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 137,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 2 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/jaqueta_preta.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Jaqueta Preta Masculina</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 243,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 167,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 3 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/blusa-bege.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Sueter Bege Masculino</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 213,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 137,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 4 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/blusa_marrom.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Jaqueta Marom Feminina</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 343,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 237,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                        </div>
+                </div>
+
+
+
+                <!-- Slide 2 (segundo slide do carrossel) -->
+                <div class="carousel-item"> <!-- carousel-item = representa um slide dentro do carrossel / (não tem "active", então NÃO é o primeiro a aparecer) -->
+                    <div class="row g-3"> <!-- row = cria uma linha no sistema de grid do Bootstrap / (organiza os elementos em formato de linha) / g-3 = gap (espaçamento entre os elementos da grid) => quanto maior o número, maior o espaço entre os cards -->
+
+                        <!-- Os cards do segundo slide ficam aqui dentro -->
+
+                            <!-- card - 1 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/tenis_branco.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Tenis Branco Com brilho</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 373,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 317,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 2 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/tenis_branco2.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Tenis Branco Coroa</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 343,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 297,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 3 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/tenis_branco3.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Tenis Branco Destaque Nike</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 443,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 417,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                            <!-- card - 4 -->
+                            <div class="col-6 col-md-3"> <!-- Define uma coluna no Bootstrap: col-6 = ocupa metade da largura em telas pequenas / col-md-3 = ocupa 1/4 da largura em telas médias ou maiores -->
+                                <div class="card"> <!-- Componente de cartão do Bootstrap -->
+                                    <img src="assets-carrocel/tenis_rosa4.png" class="card-img-top"> <!-- Imagem do produto no topo do card -->
+                                        <div class="card-body text-center"><!-- Corpo do card com conteúdo centralizado -->
+                                            <h6>Tenis Rosa OLimpikus Corrida</h6><!-- Nome do produto -->
+                                            <p class="text-muted text-decoration-line-through">R$ 353,99</p><!-- Preço antigo: text-muted = cor mais clara ( cinza ) / text-decoration-line-through = texto riscado -->
+                                            <div class="alert alert-success py-2"><!-- Preço atual com destaque: alert-success = fundo verde (indica promoção) / py-2 = padding vertical pequeno -->
+                                                R$ 307,99
+                                            </div> 
+                                        </div>
+                                </div>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
+
+        <!-- botões do carrocel => de voltar e próximo do carrocel -->
+
+        <!-- Botão de VOLTAR (ir para o slide anterior) -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselProdutos" data-bs-slide="prev"> 
+            <!-- carousel-control-prev = classe do Bootstrap que define o botão de voltar do carrossel -->
+            <!-- type="button" = define que é um botão clicável -->
+            <!-- data-bs-target="#carouselProdutos" = indica qual carrossel será controlado (id do carrossel) -->
+            <!-- data-bs-slide="prev" = ação de ir para o slide anterior -->
+
+            <span class="carousel-control-prev-icon"></span> 
+            <!-- span = elemento que representa o ícone visual -->
+            <!-- carousel-control-prev-icon = ícone padrão de seta para esquerda (voltar) do Bootstrap -->
+        </button>
+
+
+        <!-- Botão de AVANÇAR (ir para o próximo slide) -->
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselProdutos" data-bs-slide="next">
+            <!-- carousel-control-next = classe do Bootstrap que define o botão de avançar do carrossel -->
+            <!-- type="button" = define que é um botão clicável -->
+            <!-- data-bs-target="#carouselProdutos" = indica qual carrossel será controlado -->
+            <!-- data-bs-slide="next" = ação de ir para o próximo slide -->
+
+            <span class="carousel-control-next-icon"></span>
+            <!-- span = elemento que representa o ícone visual -->
+            <!-- carousel-control-next-icon = ícone padrão de seta para direita (avançar) do Bootstrap -->
+        </button>
+    </div>
+</div>
+
+<footer class="bg-black text-light text-center py-4 mt-auto"> <!-- bg-black (background) = bg-black seria a cor de fundo da fotter, ai a cor ficaria black = preto / text-light = texto ali congtido em toda a footer fica brancop / text-center = centraliza o footer todos os elementos da footer / py-4 (padding) = aqui define que o espaçamento interno o padding fica com 4 pixels / mt-auto = aplica margin-top: auto; e, quando usado com flexbox, empurra o footer para o final da página-->
+    <p class="mb-1">© 2026 - GrozzyShoop</p> <!-- aqui define o mb-1 (margin-bottom) = que seria definido um pixel de margin bottom, que seria o epaçamento abaixo do texto sobre o outro elemento, dando um espaço entre ele de 1 pixel -->
+    <p class="mb-0">Todos os direitos reservados</p> <!-- mb-0 (margin-bottom) = aqui ja define que o espaçamento da margem debaixxo do eelmento ele seria de espaçamento 0, nãop tem margen nesse abaixo-->
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" ></script>
+</body>
+</html>
